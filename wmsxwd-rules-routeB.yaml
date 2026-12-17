@@ -1,0 +1,63 @@
+rules:
+  # 自定义
+  - DOMAIN-SUFFIX,bing.com,PROXY
+  - DOMAIN-SUFFIX,v2rayse.com,PROXY
+  - GEOSITE,github,PROXY
+
+  # Steam 国区加速
+  - DOMAIN-SUFFIX,steamserver.net,DIRECT
+  - GEOSITE,steam@cn,DIRECT
+  - DOMAIN-SUFFIX,steamcontent.com,DIRECT
+  - DOMAIN-SUFFIX,steamusercontent.com,PROXY
+
+  # AI 服务
+  - GEOSITE,openai,🤖 AI 服务
+  - GEOSITE,anthropic,🤖 AI 服务
+  - GEOSITE,google-gemini,🤖 AI 服务
+  - GEOSITE,xai,🤖 AI 服务
+  - GEOSITE,perplexity,🤖 AI 服务
+
+  # 内网 / 广告
+  - GEOIP,private,DIRECT
+  - GEOSITE,category-ads-all,REJECT
+
+  # 国内域名
+  - GEOSITE,cn,DIRECT
+
+  # 厂商服务
+  - GEOSITE,onedrive,PROXY
+  - GEOSITE,microsoft,DIRECT
+  - GEOSITE,icloud,DIRECT
+  - GEOSITE,apple,DIRECT
+  - GEOSITE,google,PROXY
+
+  # 已知被墙域名
+  - GEOSITE,gfw,PROXY
+  - GEOSITE,greatfire,PROXY
+
+  # 其余境外域名（替代原来的 proxy 规则集）
+  - GEOSITE,geolocation-!cn,PROXY
+
+  # 内网 / 保留 IP 段
+  - IP-CIDR,0.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.0.0.0/24,DIRECT,no-resolve
+  - IP-CIDR,192.0.2.0/24,DIRECT,no-resolve
+  - IP-CIDR,192.31.196.0/24,DIRECT,no-resolve
+  - IP-CIDR,192.52.193.0/24,DIRECT,no-resolve
+  - IP-CIDR,192.88.99.0/24,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,198.18.0.0/15,DIRECT,no-resolve
+  - IP-CIDR,198.51.100.0/24,DIRECT,no-resolve
+  - IP-CIDR,203.0.113.0/24,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/3,DIRECT,no-resolve
+
+  # 国内 IP 兜底
+  - GEOIP,CN,DIRECT
+
+  # 未识别域名默认直连
+  - MATCH,DIRECT
