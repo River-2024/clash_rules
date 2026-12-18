@@ -127,9 +127,9 @@ rules:
   # 厂商服务
   - GEOSITE,onedrive,PROXY
   - GEOSITE,microsoft,🪟 微软服务
-  - GEOSITE,icloud,PROXY
-  - GEOSITE,apple,PROXY
-  - GEOSITE,google,PROXY
+  - GEOSITE,icloud,DIRECT
+  - GEOSITE,apple,DIRECT
+  - GEOSITE,google,🌐 谷歌服务
 
   # 已知被墙域名
   - GEOSITE,gfw,PROXY
